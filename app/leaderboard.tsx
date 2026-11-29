@@ -1,33 +1,47 @@
-import { CustomText } from "@/components/atoms/customText";
+import ModeTabToggle from "@/components/molecules/leaderboard/modeTabToggle";
+import LeaderboardList from "@/components/organisms/leaderboardList";
 import { useGetLeaderboard } from "@/services/leaderboard/hooks";
+import { useAppStore } from "@/store";
 import SafeAreaWrapper from "@/utils/SafeAreaWrapper";
-import { useEffect } from "react";
-import { StyleSheet, View } from "react-native";
+import { useState } from "react";
+
+
+type Mode = "daily" | "infinite";
 
 const Leaderboard = () => {
-  const { data, isFetching, isError } = useGetLeaderboard({ mode: "daily" });
+  const currentUser = useAppStore((s) => s.user);
+  const [mode, setMode] = useState<Mode>("daily");
 
-  useEffect(() => {
-    console.log("Leaderboard data:", data);
-    console.log("isFetching:", isFetching);
-    console.log("isError:", isError);
-  }, [data, isFetching, isError]);
+  const { data, isFetching, isError } = useGetLeaderboard({ mode });
+  const rows = data?.leaderboard ?? [];
+
+  // const isFetching = false;
+  // const isError = false;
+  // const rows = Array.from({ length: 30 }, (_, i) => ({
+  //   rank: i + 1,
+  //   userId: `user-${i + 1}`,
+  //   userName: `Player ${i + 1}`,
+  //   avatar: null,
+  //   score: Math.max(10, 1000 - i * 30 + Math.floor(Math.random() * 15)),
+  // }));
 
   return (
-    <SafeAreaWrapper>
-      <View style={styles.container}>
-        <CustomText size={28}>Leaderboard</CustomText>
-      </View>
+    <SafeAreaWrapper style={{ paddingLeft: 0, paddingRight: 0 }}>
+      {/* Header */}
+     
+
+      <ModeTabToggle value={mode} onChange={setMode} />
+
+      <LeaderboardList
+        rows={rows}
+        currentUserId={currentUser?.id}
+        isFetching={isFetching}
+        isError={isError}
+      />
     </SafeAreaWrapper>
   );
 };
 
 export default Leaderboard;
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-});
+

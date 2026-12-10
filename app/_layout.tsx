@@ -5,7 +5,7 @@ import { useTheme } from "@/utils/useTheme";
 import { Toasts } from "@backpackapp-io/react-native-toast";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 
 SplashScreen.preventAutoHideAsync();
 

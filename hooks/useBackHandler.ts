@@ -1,13 +1,13 @@
-import { useRouter, useSegments, useNavigation } from "expo-router";
+import { NavigationProp, ParamListBase } from "@react-navigation/native";
+import { useFocusEffect, useNavigation, useRouter, useSegments } from "expo-router";
 import { useCallback } from "react";
-import { useFocusEffect } from "@react-navigation/native";
 
 const BLOCKED_ROUTES = ["login", "register"];
 
 export const useBackHandler = (enabled = true) => {
   const router = useRouter();
   const segments = useSegments();
-  const navigation = useNavigation();
+  const navigation = useNavigation<NavigationProp<ParamListBase>>();
 
   useFocusEffect(
     useCallback(() => {

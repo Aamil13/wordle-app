@@ -1,18 +1,20 @@
+import type { AudioPlayer } from "expo-audio";
+import { createAudioPlayer } from "expo-audio";
 import React, {
-  createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
+    createContext,
+    useContext,
+    useEffect,
+    useRef,
+    useState,
 } from "react";
-import { Audio } from "expo-av";
+
 import bgSoundFile from "@/assets/sounds/bg.mp3";
 import buttonSoundFile from "@/assets/sounds/button.mp3";
 
 type AudioContextType = {
-  play: () => Promise<void>;
-  stop: () => Promise<void>;
-  setVolume: (value: number) => Promise<void>;
+  play: () => void;
+  stop: () => void;
+  setVolume: (value: number) => void;
   isPlaying: boolean;
   playButtonSound: () => Promise<void>;
 };
@@ -20,76 +22,52 @@ type AudioContextType = {
 const AudioContext = createContext<AudioContextType | null>(null);
 
 export const AudioProvider = ({ children }: { children: React.ReactNode }) => {
-  const bgSound = useRef<Audio.Sound | null>(null);
-  const buttonSound = useRef<Audio.Sound | null>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const bgSound = useRef<AudioPlayer | null>(null);
+  const buttonSound = useRef<AudioPlayer | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
-    const load = async () => {
-      const sound = new Audio.Sound();
-      const btn = new Audio.Sound();
-      await sound.loadAsync(bgSoundFile, {
-        isLooping: true,
-        volume: 0.5,
-      });
-      await btn.loadAsync(buttonSoundFile, {
-        volume: 1.0,
-      });
+    const bg = createAudioPlayer(bgSoundFile);
+    bg.loop = true;
+    bg.volume = 0.5;
 
-      bgSound.current = sound;
-      buttonSound.current = btn;
-      setIsLoaded(true);
-    };
+    const btn = createAudioPlayer(buttonSoundFile);
+    btn.volume = 1.0;
 
-    load();
+    bgSound.current = bg;
+    buttonSound.current = btn;
 
     return () => {
-      bgSound.current?.unloadAsync();
-      buttonSound.current?.unloadAsync();
+      bg.remove();
+      btn.remove();
     };
   }, []);
 
-  const play = async () => {
-    if (!bgSound.current || !isLoaded) return;
-
-    const status = await bgSound.current.getStatusAsync();
-    if (!status.isLoaded) return;
-
-    if (!status.isPlaying) {
-      await bgSound.current.playAsync();
-      setIsPlaying(true);
-    }
+  const play = () => {
+    if (!bgSound.current || bgSound.current.playing) return;
+    bgSound.current.play();
+    setIsPlaying(true);
   };
 
-  const stop = async () => {
-    if (!bgSound.current) return;
+  const stop = () => {
+    if (!bgSound.current || !bgSound.current.playing) return;
+    bgSound.current.pause();
+    setIsPlaying(false);
+  };
 
-    const status = await bgSound.current.getStatusAsync();
-    if (status.isLoaded && status.isPlaying) {
-      await bgSound.current.stopAsync();
-      setIsPlaying(false);
-    }
+  const setVolume = (value: number) => {
+    if (!bgSound.current) return;
+    bgSound.current.volume = value;
   };
 
   const playButtonSound = async () => {
     if (!buttonSound.current) return;
-
-    const status = await buttonSound.current.getStatusAsync();
-    if (!status.isLoaded) return;
-
     try {
-      // reset to start so it plays every time
-      await buttonSound.current.setPositionAsync(0);
-      await buttonSound.current.playAsync();
+      await buttonSound.current.seekTo(0);
+      buttonSound.current.play();
     } catch (e) {
       console.log("Button sound error:", e);
     }
-  };
-
-  const setVolume = async (value: number) => {
-    if (!bgSound.current) return;
-    await bgSound.current.setVolumeAsync(value);
   };
 
   return (

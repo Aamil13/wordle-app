@@ -1,8 +1,9 @@
+import GridBackground from "@/components/atoms/GridBackground";
+import { useBackHandler } from "@/hooks/useBackHandler";
 import React from "react";
 import { View, ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "./useTheme";
-import { useBackHandler } from "@/hooks/useBackHandler";
 
 type Props = {
   children: React.ReactNode;
@@ -28,6 +29,7 @@ const SafeAreaWrapper = ({ children, style }: Props) => {
         style,
       ]}
     >
+      <GridBackground />
       {children}
     </View>
   );

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Guess the Word",
     "slug": "guess-the-word",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "guess-the-word",
@@ -59,7 +59,14 @@
         }
       ],
       "expo-sqlite",
-      "expo-audio"
+      "expo-audio",
+      [
+        "@sentry/react-native",
+        {
+          "organization": "personal",
+          "project": "expo"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

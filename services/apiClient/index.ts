@@ -3,9 +3,9 @@ import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from "axios";
 import * as Constants from "expo-constants";
 import { Platform } from "react-native";
 import {
-  PaginatedResponse,
-  RequestData,
-  ServerResponse,
+    PaginatedResponse,
+    RequestData,
+    ServerResponse,
 } from "./apiClientTypes";
 
 const CUSTOM_BASE_URL = process.env.EXPO_PUBLIC_CUSTOM_BASE_URL;
@@ -146,7 +146,7 @@ async function client<T, U = unknown>(
     return response.data;
   } catch (err: any) {
     const data = err?.response?.data;
-    console.log("err-axiosLevel", data);
+
     // ✅ If backend returned string (like rate limit)
     if (typeof data === "string") {
       return Promise.reject({
@@ -163,7 +163,8 @@ async function client<T, U = unknown>(
       });
     }
 
-    // fallback
+    // Network-level error (no response): capture to Sentry and reject with a clean message
+    Sentry.captureException(err, { tags: { source: "apiClient" } });
     return Promise.reject({
       message: err?.message || "Something went wrong",
     });

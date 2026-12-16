@@ -3,13 +3,26 @@ import AppNavigator from "@/navigation/AppNavigator";
 import AppProviders from "@/providers/AppProvider";
 import { useTheme } from "@/utils/useTheme";
 import { Toasts } from "@backpackapp-io/react-native-toast";
+import * as Sentry from "@sentry/react-native";
+import Constants from "expo-constants";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 
 SplashScreen.preventAutoHideAsync();
 
-export default function RootLayout() {
+Sentry.init({
+  dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
+  // Set tracesSampleRate to 1.0 to capture 100% of transactions.
+  // Reduce in production (e.g. 0.2) to control volume.
+  tracesSampleRate: 1.0,
+  // Attach the app version and build from expo-constants for every event.
+  release: Constants.expoConfig?.version,
+  // Enable debug logging in development to verify events are sent.
+  debug: __DEV__,
+});
+
+function RootLayout() {
   const color = useTheme();
 
   const headerTextColor = color.text;
@@ -24,6 +37,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (fontError) {
       console.error("Font loading error:", fontError);
+      Sentry.captureException(fontError, { tags: { source: "font-load" } });
     }
   }, [fontError]);
 
@@ -70,3 +84,5 @@ export default function RootLayout() {
     </AppProviders>
   );
 }
+
+export default Sentry.wrap(RootLayout);

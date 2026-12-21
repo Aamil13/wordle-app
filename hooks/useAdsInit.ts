@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from "react";
-import mobileAds, { AdsConsent } from "react-native-google-mobile-ads";
 import {
   getTrackingPermissionsAsync,
   PermissionStatus,
   requestTrackingPermissionsAsync,
 } from "expo-tracking-transparency";
+import { useEffect, useRef, useState } from "react";
 import { Platform } from "react-native";
+import mobileAds, { AdsConsent } from "react-native-google-mobile-ads";
 
 /**
  * Runs the full AdMob startup sequence exactly once per app session:
@@ -20,6 +20,10 @@ import { Platform } from "react-native";
  * - `initialize()` is called at most once, even if the effect re-runs.
  * - If consent gathering errors, we still attempt to initialize using any
  *   consent status that was stored in the previous session (UMP spec).
+ *
+ * When running under Expo Go, start the dev server with:
+ *   EXPO_NO_NATIVE_MODULES=1 npx expo start
+ * Metro will swap the real package for a no-op stub (see metro.config.js).
  */
 export function useAdsInit(): { adsReady: boolean } {
   const [adsReady, setAdsReady] = useState(false);

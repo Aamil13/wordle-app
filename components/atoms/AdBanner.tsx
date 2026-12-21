@@ -12,6 +12,10 @@ import { BannerAd, BannerAdSize, TestIds } from "react-native-google-mobile-ads"
  * Usage:
  *   <AdBanner />                              — test ID (default)
  *   <AdBanner unitId="ca-app-pub-xxx/yyy" />  — production ID
+ *
+ * When running under Expo Go, start the dev server with:
+ *   EXPO_NO_NATIVE_MODULES=1 npx expo start
+ * Metro will swap react-native-google-mobile-ads for a no-op stub.
  */
 type Props = {
   unitId?: string;

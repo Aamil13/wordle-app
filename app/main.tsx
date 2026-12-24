@@ -220,7 +220,6 @@ const Main = () => {
               initialRotation={-5}
             />
           </View>
-
           <MainFooter />
         </View>
       </SafeAreaWrapper>

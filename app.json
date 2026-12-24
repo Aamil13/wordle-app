@@ -66,7 +66,25 @@
           "organization": "personal",
           "project": "expo"
         }
-      ]
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+           "androidAppId": "ca-app-pub-2451959152617831~8474447738",
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511",
+          "delayAppMeasurementInit": true,
+          "userTrackingUsageDescription": "This identifier will be used to deliver personalised ads to you."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "-keep class com.google.android.gms.internal.consent_sdk.** { *; }"
+          }
+        }
+      ],
+      "expo-tracking-transparency"
     ],
     "experiments": {
       "typedRoutes": true,

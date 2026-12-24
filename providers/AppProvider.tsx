@@ -26,7 +26,7 @@ function AdsInitProvider({ children }: { children: ReactNode }) {
   // Show an App Open Ad once per session after the SDK is initialised.
   useAppOpenAdOnLaunch({
     adsReady,
-    unitId: process.env.EXPO_PUBLIC_AD_UNIT_APP_OPEN,
+    // unitId: process.env.EXPO_PUBLIC_AD_UNIT_APP_OPEN,
   });
 
   return (

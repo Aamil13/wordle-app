@@ -2,6 +2,7 @@ import NetworkBanner from "@/components/molecules/networkBanner";
 import { AudioProvider } from "@/context/audio";
 import { NetworkProvider } from "@/context/network";
 import { useAdsInit } from "@/hooks/useAdsInit";
+import { useAppOpenAdOnLaunch } from "@/hooks/useAppOpenAdOnLaunch";
 import { queryClient } from "@/lib/queryClient";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -21,6 +22,13 @@ export function useAds() {
 
 function AdsInitProvider({ children }: { children: ReactNode }) {
   const { adsReady } = useAdsInit();
+
+  // Show an App Open Ad once per session after the SDK is initialised.
+  useAppOpenAdOnLaunch({
+    adsReady,
+    unitId: process.env.EXPO_PUBLIC_AD_UNIT_APP_OPEN,
+  });
+
   return (
     <AdsContext.Provider value={{ adsReady }}>{children}</AdsContext.Provider>
   );

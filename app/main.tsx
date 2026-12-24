@@ -1,4 +1,3 @@
-import AdBanner from "@/components/atoms/AdBanner";
 import AnimatedLeaderboardIcon from "@/components/atoms/animatedLeaderboardIcon";
 import { CustomButton } from "@/components/atoms/Button";
 import { CustomText } from "@/components/atoms/customText";
@@ -221,8 +220,6 @@ const Main = () => {
               initialRotation={-5}
             />
           </View>
-          <AdBanner/>
-
           <MainFooter />
         </View>
       </SafeAreaWrapper>
